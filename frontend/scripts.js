@@ -41,7 +41,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         rapplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     const rockplay123 = document.getElementById('rockListDisplay');
@@ -50,7 +50,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         rockplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     const popplay123 = document.getElementById('popListDisplay');
@@ -59,7 +59,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         popplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     
@@ -197,11 +197,20 @@ function searchSongs() {
 // ==========================================
 
 async function updateCurrentSongDisplay() {
-    const song= ["sang1"];
+    const song = await fetch('/api/nextTrack');
     const currentSongTitle = document.getElementById("currentSongTitle");
+
+    if (!song.ok){
+        currentSongTitle.textContent = "Kunne ikke nå nextTrack API'et prøv igen senere"
+        throw new Error(`/api/nextTrack failed with status: ${song.status}`)
+    } 
+    
+    const songName = await song.text()
+    
     if (song) {
-        currentSongTitle.textContent = `${song}`;
-    } else {
-        currentSongTitle.textContent = "Ingen sang afspilles";
-    }
+            console.log(`nextTrack returned ${songName}`)
+            currentSongTitle.textContent = `${songName}`;
+        } else {
+            currentSongTitle.textContent = "Ingen sang afspilles";
+        }
 }
