@@ -41,7 +41,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         rapplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     const rockplay123 = document.getElementById('rockListDisplay');
@@ -50,7 +50,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         rockplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     const popplay123 = document.getElementById('popListDisplay');
@@ -59,7 +59,7 @@ async function loadPlaylists() {
         let li = document.createElement('li');
         li.textContent = Element;
         popplay123.appendChild(li);
-        console.log(Element);
+        // console.log(Element);
     });
 
     
@@ -74,11 +74,7 @@ let customSongs = [];
 // ==========================================
 window.onload = async function() {
     await loadPlaylists();
-    console.log(rockSongs)
-    showSongsOnScreen("rockListDisplay", rockSongs);
-    showSongsOnScreen("rapListDisplay", rapSongs);
-    showSongsOnScreen("popListDisplay", popSongs);
-    showSongsOnScreen("customListDisplay", customSongs);
+    await updateCurrentSongDisplay();
 };
 
 
@@ -196,3 +192,25 @@ function searchSongs() {
     }
 }
 
+// ==========================================
+// 7. currently playing display
+// ==========================================
+
+async function updateCurrentSongDisplay() {
+    const song = await fetch('/api/nextTrack');
+    const currentSongTitle = document.getElementById("currentSongTitle");
+
+    if (!song.ok){
+        currentSongTitle.textContent = "Kunne ikke nå nextTrack API'et prøv igen senere"
+        throw new Error(`/api/nextTrack failed with status: ${song.status}`)
+    } 
+    
+    const songName = await song.text()
+    
+    if (song) {
+            console.log(`nextTrack returned ${songName}`)
+            currentSongTitle.textContent = `${songName}`;
+        } else {
+            currentSongTitle.textContent = "Ingen sang afspilles";
+        }
+}
