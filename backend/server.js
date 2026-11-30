@@ -1,6 +1,7 @@
 
 import express from 'express';
 import { pool } from '../db/connect.js';
+import { nextTrack, playedSongs } from '../frontend/algorithm.js';
 
 const db = pool();
 
@@ -14,6 +15,7 @@ server.use(onEachRequest);
 // server.get('/api/artists', onGetArtists);
 server.get('/api/genre/:genre/playlist/:amount', onGetPlaylistByGenre);
 server.get('/api/songs', onGetAllSongs);
+server.get('/api/nextTrack', onGetNextTrack)
 
 async function onGetPlaylistByGenre(request, response) {
     // genre får let variable da vi gerne vil rette den hvis genren indeholder en / 
@@ -43,7 +45,26 @@ async function onGetAllSongs(request, response) {
         JOIN albums alb on t.album_id = alb.album_id
         JOIN artists art on alb.artist_id = art.artist_id
         `);
-    response.json(songs);
+    response.json(songs.rows);
+}
+
+async function onGetNextTrack(request, response) {
+    const allSongs = await db.query(`
+        SELECT t.track_id
+        FROM tracks t
+        `);
+
+    const nextTrackId = nextTrack(allSongs.rows, playedSongs);
+
+    const nextTrackNameQuery = await db.query(`
+        SELECT t.title, art.stage_name as artist
+        FROM tracks t
+        JOIN albums alb on t.album_id = alb.album_id
+        JOIN artists art on alb.artist_id = art.artist_id
+        WHERE t.track_id = $1`, [nextTrackId])
+    
+    const nextTrackResult = `${nextTrackNameQuery.rows[0].title} - ${nextTrackNameQuery.rows[0].artist}`
+    response.json(nextTrackResult)
 }
 
 // Logger når serveren er startet
