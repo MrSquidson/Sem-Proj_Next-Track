@@ -1,7 +1,7 @@
 
 import express from 'express';
 import { pool } from '../db/connect.js';
-import { nextTrack, playedSongs } from '../frontend/algorithm.js';
+import { nextTrack, playedSongs } from './algorithm.js';
 
 const db = pool();
 
