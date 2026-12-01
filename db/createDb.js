@@ -140,6 +140,32 @@ with csv header encoding 'UTF-8'
 console.log(`Uploaded to table tracks`);
 
 
+await upload(db, 'db/tracks.csv', `
+copy tracks (track_id, title, album_id, media_type_id, genre_id, milliseconds, bytes, unit_price)
+from stdin
+with csv header encoding 'UTF-8'
+`);
+console.log(`Uploaded to table tracks`);
+
+// ==========================================
+// INDEKSERING AF TRACKS-TABELLEN
+// ==========================================
+// HVORFOR VALGT?: Vi opretter indekset lige efter at 'tracks' er fyldt med data fra CSV-filen.
+// Indekset fungerer som et alfabetisk stikordsregister på 'title'-kolonnen, så databasen 
+// hurtigt kan finde sange ved søgning uden at skulle læse hele tabellen igennem hver gang.
+await db.query(`
+    CREATE INDEX idx_tracks_title ON tracks (title);
+`);
+console.log(`Created index on tracks(title)`);
+
+await upload(db, 'db/playlist_track.csv', `
+copy playlist_track (playlist_id, track_id)
+from stdin
+with csv header encoding 'UTF-8'
+`);
+console.log(`Uploaded to table playlist_track`);
+
+
 await upload(db, 'db/playlist_track.csv', `
 copy playlist_track (playlist_id, track_id)
 from stdin
