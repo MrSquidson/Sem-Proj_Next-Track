@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Page</title>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+
+    <h1>Admin Page</h1>
+
+    <label for="songName">Song Name:</label>
+    <input type="text" id="songName">
+
+    <br><br>
+
+    <label for="artist">Artist:</label>
+    <input type="text" id="artist">
+
+    <br><br>
+
+    <label for="operation">Operation:</label>
+    <select id="operation">
+        <option value="POST">POST</option>
+        <option value="DELETE">DELETE</option>
+    </select>
+
+    <br><br>
+
+    <button id="execute">Execute</button>
+
+    <p id="message"></p>
+
+</body>
+</html>
