@@ -140,13 +140,6 @@ with csv header encoding 'UTF-8'
 console.log(`Uploaded to table tracks`);
 
 
-await upload(db, 'db/tracks.csv', `
-copy tracks (track_id, title, album_id, media_type_id, genre_id, milliseconds, bytes, unit_price)
-from stdin
-with csv header encoding 'UTF-8'
-`);
-console.log(`Uploaded to table tracks`);
-
 // ==========================================
 // INDEKSERING AF TRACKS-TABELLEN
 // ==========================================
