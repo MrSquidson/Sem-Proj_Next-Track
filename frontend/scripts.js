@@ -148,48 +148,57 @@ function showSongsOnScreen(htmlElementId, songArray) {
 // ==========================================
 // 6. SØGEMASKINE
 // ==========================================
-function searchSongs() {
-    let searchText = document.getElementById('searchInput').value.toLowerCase();
-    let resultsList = document.getElementById('searchResultsDisplay');
-    resultsList.innerHTML = "";
 
+// HVORFOR ASYNC?: Fordi vi skal bruge 'await fetch(...)' til at hente data 
+// fra vores backend-server og vente på svar fra PostgreSQL-databasen.
+async function searchSongs() {
+    let searchText = document.getElementById('searchInput').value.trim();
+    let resultsList = document.getElementById('searchResultsDisplay');
+
+    // Rydder listen, hvis søgefeltet er tomt
     if (searchText === "") {
+        resultsList.innerHTML = "";
         return;
     }
 
-    let foundSongs = [];
-
-    for (let i = 0; i < rockSongs.length; i++) {
-        if (rockSongs[i].toLowerCase().includes(searchText)) {
-            foundSongs.push(rockSongs[i] + " (Rock)");
-        }
+    // HVORFOR encodeURIComponent?: Sikrer at specialtegn som '&', '/' eller mellemrum 
+    // ikke ødelægger URL'en, når vi sender søgeordet til serveren.
+    const response = await fetch(`/api/search?q=${encodeURIComponent(searchText)}`);
+    
+    if (!response.ok) {
+        resultsList.innerHTML = "<li>Fejl ved søgning i databasen...</li>";
+        return;
     }
 
-    for (let i = 0; i < rapSongs.length; i++) {
-        if (rapSongs[i].toLowerCase().includes(searchText)) {
-            foundSongs.push(rapSongs[i] + " (Rap)");
-        }
-    }
+    const dbSongs = await response.json();
 
-    for (let i = 0; i < popSongs.length; i++) {
-        if (popSongs[i].toLowerCase().includes(searchText)) {
-            foundSongs.push(popSongs[i] + " (Pop)");
-        }
-    }
+    // Tjekker også brugerens egne lokalt tilføjede sange (customSongs)
+    let customMatches = customSongs.filter(song => 
+        song.toLowerCase().includes(searchText.toLowerCase())
+    );
 
-    for (let i = 0; i < customSongs.length; i++) {
-        if (customSongs[i].toLowerCase().includes(searchText)) {
-            foundSongs.push(customSongs[i] + " (Egen Liste)");
-        }
-    }
+    // Tømmer gamle søgeresultater før vi viser de nye
+    resultsList.innerHTML = "";
 
-    if (foundSongs.length === 0) {
+    // Hvis hverken databasen eller egen liste har et match
+    if (dbSongs.length === 0 && customMatches.length === 0) {
         resultsList.innerHTML = "<li>Ingen sange fundet...</li>";
-    } else {
-        for (let i = 0; i < foundSongs.length; i++) {
-            resultsList.innerHTML += "<li>" + foundSongs[i] + "</li>";
-        }
+        return;
     }
+
+    // Viser sange fundet i databasen
+    dbSongs.forEach(song => {
+        let li = document.createElement('li');
+        li.textContent = `${song.title} - ${song.stage_name} (${song.genre})`;
+        resultsList.appendChild(li);
+    });
+
+    // Viser eventuelle matches fra brugerens egen lokale liste
+    customMatches.forEach(song => {
+        let li = document.createElement('li');
+        li.textContent = `${song} (Egen Liste)`;
+        resultsList.appendChild(li);
+    });
 }
 
 // ==========================================
