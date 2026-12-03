@@ -14,6 +14,6 @@ The project as it's name implies- picks "the next track" for a queue of music*
    PG_PASSWORD=
    ```
 2. run `npm install` to install dependancies. 
-3. Run `npm run qs` this runs the createDb.js file with node, and starts the server.js with nodemon.
-4. Open the server in your browser on https://localhost:3002 or https://127.0.0.1:3002 
-
+3. Run `npm run create-db` this runs the createDb.js file with node, 
+4. Then run `npm run dev-server` starts the server.js with nodemon.
+5. Open the server in your browser on https://localhost:3002 or https://127.0.0.1:3002 
