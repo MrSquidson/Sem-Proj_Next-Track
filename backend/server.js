@@ -15,7 +15,8 @@ server.use(onEachRequest);
 
 server.get('/api/genre/:genre/playlist/:amount', onGetPlaylistByGenre);
 server.get('/api/songs', onGetAllSongs);
-server.get('/api/nextTrack', onGetNextTrack);
+server.get('/api/nextTrack', onGetNextTrack)
+server.get('/api/search', onSearchSongs); // <-- Addet route for search functionality
 
 // Tilføje og slette sange i databasen med en admin side
 server.post('/api/songs', onPostSong);
@@ -76,6 +77,38 @@ async function onGetNextTrack(request, response) {
 
     response.json(nextTrackResult);
 }
+// ==========================================
+// SØGEFUNKTION MOD DATABASEN
+// ==========================================
+// HVORFOR VALGT?: Vi bruger req.query.q (f.eks. /api/search?q=love) i stedet for URL-parametre,
+// fordi brugeren kan skrive mellemrum og specialtegn i søgefeltet.
+async function onSearchSongs(request, response) {
+    // Henter søgeteksten fra URL'en (?q=...)
+    const searchTerm = request.query.q;
+
+    // Hvis søgefeltet er tomt, returnerer vi bare et tomt array med det samme
+    if (!searchTerm) {
+        return response.json([]);
+    }
+
+    // HVORFOR ILIKE OG $1?: 
+    // 'ILIKE' gør søgningen ligeglad med store og små bogstaver (case-insensitive).
+    // '$1' beskytter mod SQL-injection, og '%' betyder at søgeordet må stå hvor som helst i teksten.
+    const result = await db.query(`
+        SELECT t.title, art.stage_name, g.name AS genre
+        FROM tracks t
+        JOIN albums alb ON t.album_id = alb.album_id
+        JOIN artists art ON alb.artist_id = art.artist_id
+        JOIN genres g ON t.genre_id = g.genre_id
+        WHERE t.title ILIKE $1 OR art.stage_name ILIKE $1
+        LIMIT 20
+    `, [`%${searchTerm}%`]);
+
+    // Sender de fundne rækker tilbage til frontend som JSON
+    response.json(result.rows);
+}
+
+
 
 
 // Tilføjer en sang til databasen
