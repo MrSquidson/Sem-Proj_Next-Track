@@ -16,6 +16,7 @@ server.use(onEachRequest);
 server.get('/api/genre/:genre/playlist/:amount', onGetPlaylistByGenre);
 server.get('/api/songs', onGetAllSongs);
 server.get('/api/nextTrack', onGetNextTrack);
+server.get('/api/location/:location', onGetSongsByLocation);
 
 // Tilføje og slette sange i databasen med en admin side
 server.post('/api/songs', onPostSong);
@@ -43,6 +44,37 @@ async function onGetPlaylistByGenre(request, response) {
     response.json(songs);
 }
 
+async function onGetSongsByLocation(request, response) {
+
+    const location = request.params.location;
+    let genre;
+
+    if (location === "home") {
+        genre = "Pop";
+    }
+    else if (location === "gym") {
+        genre = "Rock";
+    }
+    else if (location === "transport") {
+        genre = "Hip Hop/Rap";
+    }
+    else {
+        return response.status(400).json("Invalid location");
+    }
+
+    const songs = await db.query(`
+        SELECT t.title, art.stage_name
+        FROM tracks t
+        JOIN albums alb ON t.album_id = alb.album_id
+        JOIN artists art ON alb.artist_id = art.artist_id
+        JOIN genres g ON t.genre_id = g.genre_id
+        WHERE g.name = $1
+        ORDER BY RANDOM()
+        LIMIT 5
+    `, [genre]);
+
+    response.json(songs.rows);
+}
 
 async function onGetAllSongs(request, response) {
     const songs = await db.query(`
