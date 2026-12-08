@@ -18,6 +18,7 @@ server.get('/api/songs', onGetAllSongs);
 
 server.get('/api/nextTrack', onGetNextTrack)
 server.get('/api/search', onSearchSongs); // <-- Addet route for search functionality
+server.get('/api/location/:location', onGetSongsByLocation);
 
 // Tilføje og slette sange i databasen med en admin side
 server.post('/api/songs', onPostSong);
