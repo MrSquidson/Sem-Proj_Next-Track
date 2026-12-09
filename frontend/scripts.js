@@ -135,8 +135,6 @@ async function addSong() {
     }
 }
 
-window.addSong = addSong;
-
 // ==========================================
 // 5. HJÆLPEFUNKTION: TEGN LISTERNE PÅ SKÆRMEN
 // ==========================================
