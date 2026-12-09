@@ -64,37 +64,6 @@
             <p id="currentSongTitle"></p>
         </div>
 
-        <h1>Choose your favorite genres</h1>
-        <p>Click the button to select a genre for the vote:</p>
-
-        <!-- Container der samler alle genre-kortene -->
-        <div class="genre-container">
-            
-            <!-- GENRE 1: ROCK -->
-            <div class="genre-card">
-                <span>Rock</span>
-                <!-- 
-                  HVORFOR VALGT?: Vi bruger 'onclick'. Når brugeren klikker på knappen, 
-                  kalder vi en JavaScript-funktion ('toggleGenre') og sender 'this' (knappen selv) 
-                  og genrens navn ('Rock') med ind i koden.
-                -->
-                <button class="check-btn" onclick="toggleGenre(this, 'Rock')">✓</button>
-            </div>
-
-            <!-- GENRE 2: RAP -->
-            <div class="genre-card">
-                <span>Rap</span>
-                <button class="check-btn" onclick="toggleGenre(this, 'Rap')">✓</button>
-            </div>
-
-            <!-- GENRE 3: POP -->
-            <div class="genre-card">
-                <span>Pop</span>
-                <button class="check-btn" onclick="toggleGenre(this, 'Pop')">✓</button>
-            </div>
-
-        </div>
-
         <hr class="divider">
 
         <!-- ==========================================
