@@ -14,6 +14,45 @@ server.use(express.json());
 server.use(onEachRequest);
 
 server.get('/api/genre/:genre/playlist/:amount', onGetPlaylistByGenre);
+
+server.post('/api/song-suggestions', async (request, response) => {
+
+    // Hent oplysninger fra hjemmesiden
+    const { songText, playlist } = request.body;
+
+    // Kontroller oplysningerne
+    if (
+        typeof songText !== 'string' ||
+        songText.trim().length === 0 ||
+        songText.trim().length > 200 ||
+        !['rock', 'rap', 'pop', 'custom'].includes(playlist)
+    ) {
+        return response.status(400).json({
+            error: 'Ugyldigt sangforslag'
+        });
+    }
+
+    try {
+        // Gem sangforslaget i databasen
+        const result = await db.query(
+            `INSERT INTO track_suggestions (song_text, playlist)
+             VALUES ($1, $2)
+             RETURNING *`,
+            [songText.trim(), playlist]
+        );
+
+        // Send svar tilbage
+        response.status(201).json(result.rows[0]);
+
+    } catch (error) {
+        console.error(error);
+
+        response.status(500).json({
+            error: 'Kunne ikke gemme sangen'
+        });
+    }
+});
+
 server.get('/api/songs', onGetAllSongs);
 
 server.get('/api/nextTrack', onGetNextTrack)

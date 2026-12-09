@@ -98,38 +98,42 @@ function toggleGenre(button, genreName) {
 // ==========================================
 // 4. TILFØJ SELV SANGE
 // ==========================================
-function addSong() {
-    let songInput = document.getElementById('songInput');
-    let listSelect = document.getElementById('listSelect');
+async function addSong() {
+    // Hent brugerens input
+    const songInput = document.getElementById("songInput");
+    const listSelect = document.getElementById("listSelect");
 
-    let songTitle = songInput.value;
-    let chosenList = listSelect.value;
+    const songText = songInput.value.trim();
+    const playlist = listSelect.value;
 
-    if (songTitle === "") {
-        alert("Hov! Du skal skrive navnet på en sang først.");
+    // Kontrollér at der er skrevet en sang
+    if (songText === "" || songText.length > 200) {
+        alert("Skriv en sang på maks. 200 tegn!");
         return;
     }
 
-    if (chosenList === "rock") {
-        rockSongs.push(songTitle);
-        showSongsOnScreen("rockListDisplay", rockSongs);
-    } 
-    else if (chosenList === "rap") {
-        rapSongs.push(songTitle);
-        showSongsOnScreen("rapListDisplay", rapSongs);
-    } 
-    else if (chosenList === "pop") {
-        popSongs.push(songTitle);
-        showSongsOnScreen("popListDisplay", popSongs);
-    } 
-    else if (chosenList === "custom") {
-        customSongs.push(songTitle);
-        showSongsOnScreen("customListDisplay", customSongs);
+    try {
+        // Send sangforslaget til databasen via serveren
+        const response = await fetch("/api/song-suggestions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ songText, playlist })
+        });
+
+        if (!response.ok) {
+            throw new Error("Kunne ikke gemme sangforslaget");
+        }
+
+        alert("Sangforslaget er gemt!");
+        songInput.value = "";
+
+    } catch (error) {
+        console.error(error);
+        alert("Der opstod en fejl. Prøv igen.");
     }
-
-    songInput.value = "";
 }
-
 
 // ==========================================
 // 5. HJÆLPEFUNKTION: TEGN LISTERNE PÅ SKÆRMEN
