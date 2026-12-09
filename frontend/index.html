@@ -64,37 +64,6 @@
             <p id="currentSongTitle"></p>
         </div>
 
-        <h1>Choose your favorite genres</h1>
-        <p>Click the button to select a genre for the vote:</p>
-
-        <!-- Container der samler alle genre-kortene -->
-        <div class="genre-container">
-            
-            <!-- GENRE 1: ROCK -->
-            <div class="genre-card">
-                <span>Rock</span>
-                <!-- 
-                  HVORFOR VALGT?: Vi bruger 'onclick'. Når brugeren klikker på knappen, 
-                  kalder vi en JavaScript-funktion ('toggleGenre') og sender 'this' (knappen selv) 
-                  og genrens navn ('Rock') med ind i koden.
-                -->
-                <button class="check-btn" onclick="toggleGenre(this, 'Rock')">✓</button>
-            </div>
-
-            <!-- GENRE 2: RAP -->
-            <div class="genre-card">
-                <span>Rap</span>
-                <button class="check-btn" onclick="toggleGenre(this, 'Rap')">✓</button>
-            </div>
-
-            <!-- GENRE 3: POP -->
-            <div class="genre-card">
-                <span>Pop</span>
-                <button class="check-btn" onclick="toggleGenre(this, 'Pop')">✓</button>
-            </div>
-
-        </div>
-
         <hr class="divider">
 
         <!-- ==========================================
@@ -118,7 +87,7 @@
           HVORFOR VALGT?: Giver brugeren mulighed for at skrive 
           en sangtitel og vælge hvilken af de 4 lister den skal i.
         =========================================== -->
-        <h2>Tilføj musik til listerne</h2>
+        <h2>Foreslå musik til nexttrack</h2>
         <div class="add-song-box">
             <!-- Input-felt hvor brugeren skriver sangens navn -->
             <input type="text" id="songInput" placeholder="Skriv kunstner og sangtitel...">
@@ -128,7 +97,7 @@
                 <option value="rock">🎸 Rock</option>
                 <option value="rap">🎤 Rap</option>
                 <option value="pop">🎧 Pop</option>
-                <option value="custom">⭐ Egen Liste</option>
+                <option value="custom">⭐ Anden Genre</option>
             </select>
 
             <!-- Knap der aktiverer funktionen 'addSong()' i JavaScript -->
@@ -156,11 +125,6 @@
             <div class="playlist-box">
                 <h3>🎧 Pop</h3>
                 <ul id="popListDisplay"></ul>
-            </div>
-
-            <div class="playlist-box">
-                <h3>⭐ Egen Liste</h3>
-                <ul id="customListDisplay"></ul>
             </div>
 
         </div>

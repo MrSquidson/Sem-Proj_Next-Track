@@ -78,6 +78,7 @@ async function onGetPlaylistByGenre(request, response) {
         JOIN artists art ON alb.artist_id = art.artist_id
         JOIN genres g ON t.genre_id = g.genre_id
         WHERE g.name = $1
+        ORDER BY RANDOM()
         LIMIT $2
     `, [genre, amount]);
 
