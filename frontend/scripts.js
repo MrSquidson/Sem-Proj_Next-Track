@@ -202,64 +202,54 @@ async function searchSongs() {
 }
 
 // ==========================================
-// 7. currently playing display
+// 7. CURRENTLY PLAYING DISPLAY
 // ==========================================
+
+let selectedLocation = "undefined";
 
 async function updateCurrentSongDisplay() {
-    const song = await fetch('/api/nextTrack');
-    const currentSongTitle = document.getElementById("currentSongTitle");
 
-    if (!song.ok){
-        currentSongTitle.textContent = "Kunne ikke nå nextTrack API'et prøv igen senere"
-        throw new Error(`/api/nextTrack failed with status: ${song.status}`)
-    } 
-    
-    const songName = await song.text()
-    
-    if (song) {
-            console.log(`nextTrack returned ${songName}`)
-            currentSongTitle.textContent = `${songName}`;
-        } else {
-            currentSongTitle.textContent = "Ingen sang afspilles";
-        }
-}
+    let url = "/api/nextTrack";
 
-// ==========================================
-// 8. LOCATION BASED SONGS
-// ==========================================
+    if (selectedLocation !== "undefined") {
+        url += `?location=${selectedLocation}`;
+    }
 
-async function loadLocationSongs(location) {
+    const song = await fetch(url);
 
-    const response = await fetch(`/api/location/${location}`);
+    const currentSongTitle =
+        document.getElementById("currentSongTitle");
 
-    const list = document.getElementById("locationSongs");
-
-    if (!response.ok) {
-        list.textContent = "Could not load songs";
+    if (!song.ok) {
+        currentSongTitle.textContent = "Could not load song";
         return;
     }
 
-    const songs = await response.json();
+    const songName = await song.json();
 
-    list.innerHTML = "";
-
-    songs.forEach(song => {
-        let li = document.createElement("li");
-
-        li.textContent = `${song.title} - ${song.stage_name}`;
-
-        list.appendChild(li);
-    });
+    currentSongTitle.textContent = songName;
 }
 
+// ==========================================
+// 8. LOCATION BASED MUSIC
+// ==========================================
+
 document.getElementById("homeBtn").addEventListener("click", () => {
-    loadLocationSongs("home");
+    selectedLocation = "home";
+    updateCurrentSongDisplay();
 });
 
 document.getElementById("gymBtn").addEventListener("click", () => {
-    loadLocationSongs("gym");
+    selectedLocation = "gym";
+    updateCurrentSongDisplay();
 });
 
 document.getElementById("transportBtn").addEventListener("click", () => {
-    loadLocationSongs("transport");
+    selectedLocation = "transport";
+    updateCurrentSongDisplay();
+});
+
+document.getElementById("undefinedBtn").addEventListener("click", () => {
+    selectedLocation = "undefined";
+    updateCurrentSongDisplay();
 });

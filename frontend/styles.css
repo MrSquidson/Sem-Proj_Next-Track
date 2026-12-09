@@ -279,3 +279,59 @@ body {
     border-radius: 12px;
     text-align: center;
 }
+
+/* ==========================================
+9. LOCATION SIDEBAR
+=========================================== */
+
+.location-sidebar {
+    position: fixed;
+    top: 130px;
+    left: 20px;
+    width: 200px;
+
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.location-sidebar h2 {
+    color: #00ffcc;
+    margin-bottom: 10px;
+}
+
+.location-sidebar button {
+    background-color: #333333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.location-sidebar button:hover {
+    background-color: #00ffcc;
+    color: #121212;
+}
+
+/* Giver plads til sidebaren */
+@media (min-width: 1001px) {
+    .main-content {
+        margin-left: max(240px, calc((100% - 800px) / 2));
+    }
+}
+
+/* Tilpasning til mindre skærme */
+@media (max-width: 1000px) {
+    .location-sidebar {
+        position: static;
+        width: auto;
+        margin: 20px;
+    }
+}
