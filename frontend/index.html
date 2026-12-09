@@ -118,7 +118,7 @@
           HVORFOR VALGT?: Giver brugeren mulighed for at skrive 
           en sangtitel og vælge hvilken af de 4 lister den skal i.
         =========================================== -->
-        <h2>Tilføj musik til listerne</h2>
+        <h2>Foreslå musik til nexttrack</h2>
         <div class="add-song-box">
             <!-- Input-felt hvor brugeren skriver sangens navn -->
             <input type="text" id="songInput" placeholder="Skriv kunstner og sangtitel...">
@@ -128,7 +128,7 @@
                 <option value="rock">🎸 Rock</option>
                 <option value="rap">🎤 Rap</option>
                 <option value="pop">🎧 Pop</option>
-                <option value="custom">⭐ Egen Liste</option>
+                <option value="custom">⭐ Anden Genre</option>
             </select>
 
             <!-- Knap der aktiverer funktionen 'addSong()' i JavaScript -->
@@ -156,11 +156,6 @@
             <div class="playlist-box">
                 <h3>🎧 Pop</h3>
                 <ul id="popListDisplay"></ul>
-            </div>
-
-            <div class="playlist-box">
-                <h3>⭐ Egen Liste</h3>
-                <ul id="customListDisplay"></ul>
             </div>
 
         </div>

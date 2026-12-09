@@ -66,7 +66,6 @@ async function loadPlaylists() {
 }
 
 
-let customSongs = [];
 
 
 // ==========================================
@@ -176,16 +175,11 @@ async function searchSongs() {
 
     const dbSongs = await response.json();
 
-    // Tjekker også brugerens egne lokalt tilføjede sange (customSongs)
-    let customMatches = customSongs.filter(song => 
-        song.toLowerCase().includes(searchText.toLowerCase())
-    );
-
     // Tømmer gamle søgeresultater før vi viser de nye
     resultsList.innerHTML = "";
 
     // Hvis hverken databasen eller egen liste har et match
-    if (dbSongs.length === 0 && customMatches.length === 0) {
+    if (dbSongs.length === 0) {
         resultsList.innerHTML = "<li>Ingen sange fundet...</li>";
         return;
     }
@@ -194,13 +188,6 @@ async function searchSongs() {
     dbSongs.forEach(song => {
         let li = document.createElement('li');
         li.textContent = `${song.title} - ${song.stage_name} (${song.genre})`;
-        resultsList.appendChild(li);
-    });
-
-    // Viser eventuelle matches fra brugerens egen lokale liste
-    customMatches.forEach(song => {
-        let li = document.createElement('li');
-        li.textContent = `${song} (Egen Liste)`;
         resultsList.appendChild(li);
     });
 }

@@ -241,10 +241,11 @@ body {
 
 /* Gitter (Grid) der stiller de 4 musiklister pænt op i 2x2 bokse */
 .playlists-grid {
+    align-content: center;
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 kolonner */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 20px;
-    text-align: left;
+    text-align: center;
 }
 
 .playlist-box {
@@ -259,6 +260,7 @@ body {
     margin-bottom: 12px;
     border-bottom: 1px solid #333;
     padding-bottom: 8px;
+    width: 100%;
 }
 
 .playlist-box ul {
