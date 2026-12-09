@@ -91,6 +91,17 @@ await db.query(`
     )    
     `)
 
+//Opret tabel ti sangforslag i databasen 
+await db.query(`
+    CREATE TABLE IF NOT EXISTS track_suggestions  (
+    suggestion_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    song_text VARCHAR(200) NOT NULL,
+    playlist VARCHAR(20) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+    
+    );
+`);
+
 // Upload data from CSV files into the tables on remote
 /*
 await upload(db, 'db/actors.csv', `
@@ -165,6 +176,8 @@ from stdin
 with csv header encoding 'UTF-8'
 `);
 console.log(`Uploaded to table playlist_track`);
+
+
 // Dan et nyt timestamp som vi kan bruge som slut tidspunkt
 const endTimestamp = (await db.query('select now() as timestamp')).rows[0]['timestamp'];
 
