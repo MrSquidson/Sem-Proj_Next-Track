@@ -34,7 +34,7 @@
         <nav class="navbar">
             <a href="#" class="active">Home</a>
             <a href="#queue">Queue</a>
-            <a href="#admin">Admin</a>
+            <a href="admin.html">Admin</a>
         </nav>
 
     </header>
@@ -154,9 +154,9 @@
         </div>
 
     </main>
-    <!-- Module gør det muligt at bruge import/export i JavaScript -->
-    <script src="./algorithm.js"></script>
-    <script type = "module" src="./scripts.js"></script>
-
+<!-- HVORFOR UDEN type="module"?: Når et script er et 'module', er funktionerne låst 
+         inde i filen, så HTML-knapper med onclick="..." og onkeyup="..." ikke kan finde dem. -->
+    <script src="./scripts.js"></script>
+    
 </body>
 </html>
