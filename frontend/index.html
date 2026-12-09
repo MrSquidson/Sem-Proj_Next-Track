@@ -43,14 +43,26 @@
     <!-- ==========================================
       HOVEDINDHOLD (Main Content)
     =========================================== -->
+    <aside class="location-sidebar">
+
+    <h2>Location</h2>
+
+    <button id="homeBtn">Home</button>
+
+    <button id="gymBtn">Gym</button>
+
+    <button id="transportBtn">Transport</button>
+
+    <button id="undefinedBtn">Undefined</button>
+
+</aside>
+    
     <main class="main-content">
         
         <h1>Currently playing:</h1>
         <div id="currentSongDisplay" class="current-song-box">
             <p id="currentSongTitle"></p>
         </div>
-
-
 
         <h1>Choose your favorite genres</h1>
         <p>Click the button to select a genre for the vote:</p>
@@ -157,6 +169,5 @@
 <!-- HVORFOR UDEN type="module"?: Når et script er et 'module', er funktionerne låst 
          inde i filen, så HTML-knapper med onclick="..." og onkeyup="..." ikke kan finde dem. -->
     <script src="./scripts.js"></script>
-    
 </body>
 </html>

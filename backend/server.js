@@ -15,6 +15,7 @@ server.use(onEachRequest);
 
 server.get('/api/genre/:genre/playlist/:amount', onGetPlaylistByGenre);
 server.get('/api/songs', onGetAllSongs);
+
 server.get('/api/nextTrack', onGetNextTrack)
 server.get('/api/search', onSearchSongs); // <-- Addet route for search functionality
 
@@ -44,7 +45,6 @@ async function onGetPlaylistByGenre(request, response) {
     response.json(songs);
 }
 
-
 async function onGetAllSongs(request, response) {
     const songs = await db.query(`
         SELECT t.title, art.stage_name
@@ -58,11 +58,34 @@ async function onGetAllSongs(request, response) {
 
 
 async function onGetNextTrack(request, response) {
+
+    const location = request.query.location;
+    let genre = null;
+
+    // Vælger genre ud fra lokation
+    if (location === "home") {
+        genre = "Pop";
+    }
+    else if (location === "gym") {
+        genre = "Rock";
+    }
+    else if (location === "transport") {
+        genre = "Hip Hop/Rap";
+    }
+
+    // Henter sange fra den valgte genre
     const allSongs = await db.query(`
         SELECT t.track_id
         FROM tracks t
-    `);
+        LEFT JOIN genres g ON t.genre_id = g.genre_id
+        WHERE ($1::text IS NULL OR g.name = $1)
+    `, [genre]);
 
+    if (allSongs.rows.length === 0) {
+        return response.status(404).json("No songs found");
+    }
+
+    // Bruger vores eksisterende algoritme
     const nextTrackId = nextTrack(allSongs.rows, playedSongs);
 
     const nextTrackNameQuery = await db.query(`
@@ -71,9 +94,11 @@ async function onGetNextTrack(request, response) {
         JOIN albums alb ON t.album_id = alb.album_id
         JOIN artists art ON alb.artist_id = art.artist_id
         WHERE t.track_id = $1
+        LIMIT 1
     `, [nextTrackId]);
 
-    const nextTrackResult = `${nextTrackNameQuery.rows[0].title} - ${nextTrackNameQuery.rows[0].artist}`;
+    const nextTrackResult =
+        `${nextTrackNameQuery.rows[0].title} - ${nextTrackNameQuery.rows[0].artist}`;
 
     response.json(nextTrackResult);
 }
