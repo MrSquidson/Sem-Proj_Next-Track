@@ -22,3 +22,33 @@ async function executeOperation() {
 
     document.getElementById('message').textContent = message;
 }
+
+async function fetchSongSuggestions() {
+    const suggestionsList = document.getElementById('suggestContent');
+    const response = await fetch('/api/song-suggestions');
+    
+    if (!response.ok) {
+        console.error('Failed to fetch song suggestions');
+        suggestionsList.innerHTML = '';
+        suggestionsList.appendChild(document.createElement('li')).textContent = 'Kunne ikke hente sangforslag, Prøv igen senere.';
+        return;
+    }
+    const suggestions = await response.json();
+    
+    suggestionsList.innerHTML = '';
+
+    console.log(suggestions);
+
+    if (suggestions.length === 0) {
+        suggestionsList.appendChild(document.createElement('li')).textContent = 'Ingen sangforslag endnu.';
+        return;
+    }
+
+    suggestions.forEach(suggestion => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${suggestion.song_text}`;
+        suggestionsList.appendChild(listItem);
+    });
+}
+
+fetchSongSuggestions();

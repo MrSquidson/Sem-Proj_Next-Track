@@ -102,6 +102,14 @@ await db.query(`
     );
 `);
 
+let createdTables = await db.query(`
+    SELECT table_name
+    FROM information_schema.tables
+    WHERE table_schema='public'
+    AND table_type='BASE TABLE';
+`);
+console.log(`Created tables: ${createdTables.rows.map(row => row.table_name).join(', ')}`);
+
 // Upload data from CSV files into the tables on remote
 /*
 await upload(db, 'db/actors.csv', `

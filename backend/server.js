@@ -54,8 +54,9 @@ server.post('/api/song-suggestions', async (request, response) => {
 });
 
 server.get('/api/songs', onGetAllSongs);
-
 server.get('/api/nextTrack', onGetNextTrack)
+server.get('/api/song-suggestions', onGetSongSuggestions);
+
 server.get('/api/search', onSearchSongs); // <-- Addet route for search functionality
 
 // Tilføje og slette sange i databasen med en admin side
@@ -113,6 +114,8 @@ async function onGetNextTrack(request, response) {
         genre = "Hip Hop/Rap";
     }
 
+    console.log(`Genre is: ${genre}`);
+
     // Henter sange fra den valgte genre
     const allSongs = await db.query(`
         SELECT t.track_id
@@ -125,7 +128,7 @@ async function onGetNextTrack(request, response) {
         return response.status(404).json("No songs found");
     }
 
-    // Bruger vores eksisterende algoritme
+    // Bruger vores "algoritme" i algorithm.js til at vælge næste sang
     const nextTrackId = nextTrack(allSongs.rows, playedSongs);
 
     const nextTrackNameQuery = await db.query(`
@@ -255,6 +258,16 @@ async function onDeleteSong(request, response) {
     `, [trackId]);
 
     response.json("Song deleted");
+}
+
+async function onGetSongSuggestions(request, response) {
+    const suggestions = await db.query(`
+        SELECT *
+        FROM track_suggestions
+        ORDER BY created_at ASC
+    `); // Bruger ASC da vi vil have den ældste først.
+
+    response.json(suggestions.rows);
 }
 
 
