@@ -74,6 +74,7 @@ async function loadPlaylists() {
 window.onload = async function() {
     await loadPlaylists();
     await updateCurrentSongDisplay();
+    await cycle(); 
 };
 
 
@@ -244,3 +245,24 @@ document.getElementById("undefinedBtn").addEventListener("click", () => {
     selectedLocation = "undefined";
     updateCurrentSongDisplay();
 });
+
+// ==========================================
+// 8. CYCLE SONGS
+// ==========================================
+
+// Hjælper funktion til at pause koden i et givent antal millisekunder
+function sleep(time) {
+    // Returnerer et promise, promises kan enten "resolve" eller "reject". 
+    // Her bruger vi resolve, fordi vi ikke har nogen fejl at håndtere, vi vil bare vente.
+    // Yderligere fordi at vi har et promise skal koden afvente vores svar når vi bruger await keyword'et 
+  return new Promise((resolve) => setTimeout(resolve, time));
+}
+
+// Her kører vi vores cycles.
+async function cycle() {
+    while (true) {
+        let songLength = Math.floor(Math.random() * 30001) + 10000; // Random song length between 30 and 60 seconds
+        await sleep(songLength); // Wait for the song length
+        await updateCurrentSongDisplay();
+    }   
+}

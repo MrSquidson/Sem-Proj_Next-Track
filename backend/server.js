@@ -113,6 +113,8 @@ async function onGetNextTrack(request, response) {
         genre = "Hip Hop/Rap";
     }
 
+    console.log(`Genre is: ${genre}`);
+
     // Henter sange fra den valgte genre
     const allSongs = await db.query(`
         SELECT t.track_id
@@ -125,7 +127,7 @@ async function onGetNextTrack(request, response) {
         return response.status(404).json("No songs found");
     }
 
-    // Bruger vores eksisterende algoritme
+    // Bruger vores "algoritme" i algorithm.js til at vælge næste sang
     const nextTrackId = nextTrack(allSongs.rows, playedSongs);
 
     const nextTrackNameQuery = await db.query(`
