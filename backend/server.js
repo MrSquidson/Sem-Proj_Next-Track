@@ -54,8 +54,9 @@ server.post('/api/song-suggestions', async (request, response) => {
 });
 
 server.get('/api/songs', onGetAllSongs);
-
 server.get('/api/nextTrack', onGetNextTrack)
+server.get('/api/song-suggestions', onGetSongSuggestions);
+
 server.get('/api/search', onSearchSongs); // <-- Addet route for search functionality
 
 // Tilføje og slette sange i databasen med en admin side
@@ -257,6 +258,16 @@ async function onDeleteSong(request, response) {
     `, [trackId]);
 
     response.json("Song deleted");
+}
+
+async function onGetSongSuggestions(request, response) {
+    const suggestions = await db.query(`
+        SELECT *
+        FROM track_suggestions
+        ORDER BY created_at ASC
+    `); // Bruger ASC da vi vil have den ældste først.
+
+    response.json(suggestions.rows);
 }
 
 

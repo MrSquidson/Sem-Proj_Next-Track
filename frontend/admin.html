@@ -4,32 +4,43 @@
     <meta charset="UTF-8">
     <title>Admin Page</title>
     <script src="admin.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="adminStyles.css">
 </head>
 <body>
 
     <h1>Admin Page</h1>
+    <div id="adminOptions">
+        <div id="manage-songs">
+            <h2>Manage Songs</h2>
+            <label for="songName">Song Name:</label>
+            <input type="text" id="songName">
 
-    <label for="songName">Song Name:</label>
-    <input type="text" id="songName">
+            <br><br>
 
-    <br><br>
+            <label for="artist">Artist:</label>
+            <input type="text" id="artist">
 
-    <label for="artist">Artist:</label>
-    <input type="text" id="artist">
+            <br><br>
 
-    <br><br>
+            <label for="operation">Operation:</label>
+            <select id="operation">
+                <option value="POST">POST</option>
+                <option value="DELETE">DELETE</option>
+            </select>
 
-    <label for="operation">Operation:</label>
-    <select id="operation">
-        <option value="POST">POST</option>
-        <option value="DELETE">DELETE</option>
-    </select>
+            <br><br>
 
-    <br><br>
+            <button id="execute">Execute</button>
 
-    <button id="execute">Execute</button>
-
-    <p id="message"></p>
-
+            <p id="message"></p>
+        </div>
+        <div id="suggestions">
+            <h2>Suggested Songs</h2>
+            <div id="suggestContent">
+            <p>Loading suggested songs...</p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
